@@ -76,6 +76,7 @@ function renderPipeline(s) {
 
   $('flow-numbers').innerHTML =
     stat(s.d1_degs.total, 'DEGs in D1') +
+    stat(s.d2_degs['male_p_lt_0.05'].toLocaleString(), 'D2 male genes (p < 0.05)') +
     stat(s.overlap.common, 'genes in overlap') +
     stat(s.overlap.same_direction, 'same direction') +
     stat(s.consensus.n, 'consensus signature') +
