@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Investigating Alcohol's Genetic Effect on Women's Fertility Using Bioinformatics — Interactive Defense Demo</title>
+<title>Investigating Alcohol's Genetic Effect on Women's Fertility Using Bioinformatics — B.Sc. Thesis, Daffodil International University</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="hero">
   <div class="hero-inner">
-    <p class="kicker">B.Sc. Thesis — Interactive Defense Demo</p>
+    <p class="kicker">B.Sc. Thesis — Computer Science and Engineering</p>
     <h1>Investigating Alcohol's Genetic Effect on Women's Fertility Using Bioinformatics</h1>
     <p class="author">Md. Hijbul Islam &nbsp;·&nbsp; ID: 221-15-4731</p>
     <p class="meta">Department of Computer Science and Engineering<br>
@@ -18,12 +18,13 @@
     Supervisor: Dr. Md. Ali Hossain (Associate Professor, CSE)<br>
     Co-supervisor: Mr. Mahimul Islam Nadim (Senior Lecturer, CSE)</p>
     <p class="defense">Final Defense 2026</p>
+    <p class="intro">This page presents the analysis from my thesis: three public RNA-seq datasets, one 36-gene signature, and a classifier trained on one dataset and tested on another.</p>
     <nav class="toc">
       <a href="#pipeline">Pipeline</a>
       <a href="#explorer">Gene Explorer</a>
       <a href="#classifier">Classifier</a>
       <a href="#figures">Figures</a>
-      <a href="#limits">Limits</a>
+      <a href="#limits">Limitations</a>
     </nav>
   </div>
 </header>
@@ -32,7 +33,7 @@
 
 <!-- ================= PIPELINE ================= -->
 <section id="pipeline">
-  <h2>1 · The Pipeline — From Three Datasets to One Signature</h2>
+  <h2>1. The Pipeline</h2>
   <div class="cards" id="dataset-cards"><!-- filled by JS --></div>
 
   <div class="flow-numbers" id="flow-numbers"><!-- filled by JS --></div>
@@ -71,8 +72,8 @@
 
 <!-- ================= GENE EXPLORER ================= -->
 <section id="explorer">
-  <h2>2 · Gene Explorer — Type a Gene, See Its Result</h2>
-  <p class="lead">All 36 consensus genes. Search any gene (try <button class="chip" data-gene="FASN">FASN</button>,
+  <h2>2. Gene Explorer</h2>
+  <p class="lead">All 36 consensus genes. Search a gene (try <button class="chip" data-gene="FASN">FASN</button>,
   <button class="chip" data-gene="VCL">VCL</button>, <button class="chip" data-gene="GAMT">GAMT</button>,
   <button class="chip" data-gene="FILIP1L">FILIP1L</button>) or click a row in the table.</p>
 
@@ -113,7 +114,7 @@
 
 <!-- ================= CLASSIFIER ================= -->
 <section id="classifier">
-  <h2>3 · Classifier — Trained on D1, Tested on D2</h2>
+  <h2>3. Classifier — Trained on D1, Tested on D2</h2>
   <p class="lead"><strong>Features</strong> = each sample's 36 expression values (the consensus genes).
   <strong>Train</strong> = D1 (6 samples). <strong>Test</strong> = D2 (16 samples: 8 male, 8 female).
   Counts are log₂ size-factor-normalised and z-scored within each dataset/cohort, so human and mouse are comparable.</p>
@@ -135,7 +136,7 @@
 
 <!-- ================= FIGURES ================= -->
 <section id="figures">
-  <h2>4 · Key Figures</h2>
+  <h2>4. Key Figures</h2>
   <div class="fig-row">
     <figure><img src="figures/fig4-4_venn.png" alt="Venn diagram of overlap"><figcaption>Figure 4.4 — Overlap: 46 common genes, 29 same direction</figcaption></figure>
     <figure><img src="figures/fig4-5_log2fc_scatter.png" alt="log2FC scatter plot"><figcaption>Figure 4.5 — D1 vs D2 log₂FC scatter</figcaption></figure>
@@ -145,22 +146,21 @@
 
 <!-- ================= LIMITS ================= -->
 <section id="limits">
-  <h2>5 · Honest Limits — What This Does <em>Not</em> Prove</h2>
+  <h2>5. Limitations</h2>
   <ul class="limits" id="limits-list"><!-- filled by JS --></ul>
 </section>
 
 </main>
 
 <footer>
-  <h2>Reproduce It Yourself</h2>
-  <p>Notebook: <strong>THESIS_RUN_IT_YOURSELF.ipynb</strong> — run top-to-bottom in Google Colab; Cell 2 downloads all three datasets from GEO by accession code only.</p>
+  <h2>Reproducing This Work</h2>
+  <p>Notebook: <strong>THESIS_RUN_IT_YOURSELF.ipynb</strong> — run it top-to-bottom in Google Colab; Cell 2 downloads all three datasets from GEO by accession code only.</p>
   <p>GEO datasets:
     <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324021" target="_blank" rel="noopener">GSE324021</a> ·
     <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254846" target="_blank" rel="noopener">GSE254846</a> ·
     <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE138518" target="_blank" rel="noopener">GSE138518</a>
   </p>
-  <p>Local data folder: <code>thesis-3-dataset/data/</code> — GSE324021_counts.txt.gz · GSE254846_RAW.tar · GSE138518_RNA.xlsx</p>
-  <p class="small">All numbers on this page are loaded from <code>data/gene_data.json</code> and <code>data/summary.json</code> — the same verified results as the thesis.</p>
+  <p class="small">All numbers on this page are the same verified results as in the thesis (Chapter 4).</p>
 </footer>
 
 <script src="app.js"></script>

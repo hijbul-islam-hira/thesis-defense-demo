@@ -1,4 +1,4 @@
-/* Thesis defense demo — data loaded from data/*.json (exact thesis numbers). */
+/* Defense demo site — gene and summary data in data/*.json. */
 let GENES = [];
 let SUMMARY = null;
 let sortKey = 'symbol';
@@ -47,7 +47,7 @@ function plainReading(g) {
       ' in D2 male, ' + dirWord(g.d2f_direction) + ' in D2 female.');
   }
   if (g.d3_padj !== null && g.d3_padj !== undefined && g.d3_padj < 0.05) {
-    parts.push('Also significant in D3 (PCOS granulosa) — a fertility-relevance hit.');
+    parts.push('Also significant in D3 (PCOS granulosa), so it may be relevant to fertility.');
   }
   if (g.symbol === 'FASN') {
     parts.push('Male-specific: strong in males (AUC 0.933) but fails in females (AUC 0.467).');
@@ -56,8 +56,8 @@ function plainReading(g) {
   } else if (g.d2f_auc_dir !== null && g.d2f_auc_dir >= 0.8) {
     parts.push('Strong in females (AUC ' + fmtAUC(g.d2f_auc_dir) + ').');
   }
-  if (g.origin === 'female') parts.push('Female-origin gene (found via the D2 female overlap).');
-  if (g.origin === 'both') parts.push('Found in both the male and female overlaps.');
+  if (g.origin === 'female') parts.push('Female-origin gene — it came from the D2 female overlap.');
+  if (g.origin === 'both') parts.push('It was found in both the male and female overlaps.');
   return parts.join(' ');
 }
 
@@ -220,7 +220,7 @@ function renderClassifier(s) {
     'D1 gives 521 DEGs in Colab vs 523 locally (two genes sit within ~0.001 of padj = 0.05); the headline stays 523, footnoted in the thesis.',
     'D2 sex was inferred from Xist / Ddx3y (Ddx3y < 1 CPM = female); GEO has no sex metadata.',
     'D3 is a fertility-relevance hint only — D3 has no alcohol, so it cannot prove alcohol causes infertility.',
-    'Small sample sizes: D1 n = 3+3, D2 n = 6+10, D3 n = 3+3. No qPCR validation yet.'
+    'Small sample sizes: D1 n = 3+3, D2 n = 6+10, D3 n = 3+3. No qPCR validation has been done yet.'
   ];
   $('limits-list').innerHTML = extra.map((t) => '<li>' + t + '</li>').join('');
 }
