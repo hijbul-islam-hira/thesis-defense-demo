@@ -83,8 +83,9 @@ function renderPipeline(s) {
     stat(s.classifier.random_forest.all.auc.toFixed(3), 'RF AUC (D2 all)');
 
   $('d1-num').textContent = s.d1_degs.total + ' DEGs — ' + s.d1_degs.up + ' up, ' + s.d1_degs.down + ' down';
-  $('d2-num').textContent = 'Pooled: ' + s.d2_degs.pooled_padj + ' padj DEGs · Male only: ' + s.d2_degs.male_padj +
-    ' · Female only: ' + s.d2_degs.female_padj;
+  $('d2-num').textContent = 'Male: ' + s.d2_degs['male_p_lt_0.05'].toLocaleString() + ' genes at p < 0.05 (' +
+    s.d2_degs.male_padj + ' at padj < 0.05) · Female: ' + s.d2_degs['female_p_lt_0.05'] +
+    ' at p < 0.05 (' + s.d2_degs.female_padj + ' at padj) · Pooled: ' + s.d2_degs.pooled_padj + ' padj DEGs';
   $('ov-num').textContent = s.overlap.common + ' common · ' + s.overlap.same_direction + ' same direction · ' +
     s.overlap.opposite + ' opposite · p = ' + s.overlap.hypergeometric_p + ' (not significant)';
   $('cons-num').textContent = s.consensus.n + ' genes — ' + s.consensus.male_origin + ' male-origin + ' +
