@@ -1,0 +1,193 @@
+{
+  "datasets": [
+    {
+      "accession": "GSE324021",
+      "role": "discovery / training (D1)",
+      "species": "human",
+      "tissue": "HTR-8/SVneo trophoblast",
+      "design": "ethanol vs control",
+      "n_control": 3,
+      "n_ethanol": 3,
+      "file": "GSE324021_Raw_counts_HTR8_ethanol_miRNA.txt.gz"
+    },
+    {
+      "accession": "GSE254846",
+      "role": "independent alcohol validation (D2)",
+      "species": "mouse",
+      "tissue": "placenta E18.5",
+      "design": "preimplantation ethanol vs saline",
+      "n_control": 6,
+      "n_ethanol": 10,
+      "file": "GSE254846_RAW.tar"
+    },
+    {
+      "accession": "GSE138518",
+      "role": "fertility-relevance check (D3)",
+      "species": "human",
+      "tissue": "ovarian granulosa (PCOS vs normal)",
+      "design": "PCOS vs normal",
+      "n_control": 3,
+      "n_ethanol": 0,
+      "n_pcos": 3,
+      "file": "GSE138518_RNA.xlsx"
+    }
+  ],
+  "d1_degs": {
+    "total": 523,
+    "up": 339,
+    "down": 184,
+    "rule": "padj < 0.05, no |log2FC| cutoff"
+  },
+  "d2_degs": {
+    "pooled_padj": 0,
+    "pooled_p_lt_0.05": 1507,
+    "male_padj": 36,
+    "male_p_lt_0.05": 1061,
+    "female_padj": 0,
+    "female_p_lt_0.05": 375
+  },
+  "overlap": {
+    "common": 46,
+    "same_direction": 29,
+    "opposite": 17,
+    "hypergeometric_p": 0.073,
+    "significant": false,
+    "strict_padj_overlap": 1,
+    "strict_gene": "FASN",
+    "female_common": 12,
+    "female_same_direction": 8
+  },
+  "consensus": {
+    "n": 36,
+    "male_origin": 29,
+    "female_origin": 8,
+    "both": [
+      "CHD7"
+    ]
+  },
+  "classifier": {
+    "features": "36 consensus genes, Ensembl-aligned, log2 size-factor-normalised counts, z-scored within each dataset/cohort",
+    "train": "D1 (n=6)",
+    "test": "D2 (n=16: male 8, female 8)",
+    "l1_logistic": {
+      "male": {
+        "auc": 0.867,
+        "acc": 0.75,
+        "tn": 2,
+        "fp": 1,
+        "fn": 1,
+        "tp": 4
+      },
+      "all": {
+        "auc": 0.917,
+        "acc": 0.812,
+        "tn": 5,
+        "fp": 1,
+        "fn": 2,
+        "tp": 8
+      },
+      "female": {
+        "auc": 1.0,
+        "acc": 0.875,
+        "tn": 3,
+        "fp": 0,
+        "fn": 1,
+        "tp": 4
+      },
+      "loocv_auc": 0.778,
+      "loocv_acc": 0.667
+    },
+    "random_forest": {
+      "male": {
+        "auc": 0.867,
+        "acc": 0.625,
+        "tn": 2,
+        "fp": 1,
+        "fn": 2,
+        "tp": 3
+      },
+      "all": {
+        "auc": 0.933,
+        "acc": 0.875,
+        "tn": 5,
+        "fp": 1,
+        "fn": 1,
+        "tp": 9
+      },
+      "female": {
+        "auc": 1.0,
+        "acc": 1.0,
+        "tn": 3,
+        "fp": 0,
+        "fn": 0,
+        "tp": 5
+      },
+      "loocv_auc": 1.0,
+      "loocv_acc": 0.833
+    },
+    "fasn_only": {
+      "male": {
+        "auc": 0.933,
+        "acc": 0.75,
+        "tn": 2,
+        "fp": 1,
+        "fn": 1,
+        "tp": 4
+      },
+      "all": {
+        "auc": 0.7,
+        "acc": 0.688,
+        "tn": 4,
+        "fp": 2,
+        "fn": 3,
+        "tp": 7
+      },
+      "female": {
+        "auc": 0.467,
+        "acc": 0.625,
+        "tn": 2,
+        "fp": 1,
+        "fn": 2,
+        "tp": 3
+      },
+      "note": "FASN is male-specific"
+    }
+  },
+  "d3_check": {
+    "total_degs": 181,
+    "up": 94,
+    "down": 87,
+    "hits_in_consensus": [
+      "FILIP1L",
+      "VCL"
+    ],
+    "filip1l": {
+      "log2fc": 1.727,
+      "padj": 0.016
+    },
+    "vcl": {
+      "log2fc": 1.659,
+      "padj": 2.5e-05
+    },
+    "note": "fertility-relevance hint only; D3 has no alcohol"
+  },
+  "enrichment_gprofiler": {
+    "d1_terms": 500,
+    "d2_male_terms": 307,
+    "d3_terms": 149,
+    "shared_kegg": [
+      "Proteoglycans in cancer",
+      "Integrin signaling"
+    ]
+  },
+  "string": {
+    "edges": 21,
+    "nodes": 20
+  },
+  "caveats": [
+    "D1 gives 521 DEGs in Colab vs 523 locally (two genes sit within ~0.001 of padj=0.05); headline stays 523, footnoted in the thesis.",
+    "Overlap hypergeometric p=0.073 is not significant; single-gene replication is weak, the classifier pattern is the strong evidence.",
+    "D2 sex was inferred from Xist/Ddx3y (Ddx3y < 1 CPM = female); GEO has no sex metadata.",
+    "FASN is male-specific (female AUC 0.467); the full 36-gene signature still separates females (AUC 1.000)."
+  ]
+}
