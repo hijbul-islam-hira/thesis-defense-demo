@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investigating Alcohol's Genetic Effect on Women's Fertility Using Bioinformatics — Interactive Defense Demo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">B.Sc. Thesis — Interactive Defense Demo</p>
+    <h1>Investigating Alcohol's Genetic Effect on Women's Fertility Using Bioinformatics</h1>
+    <p class="author">Md. Hijbul Islam &nbsp;·&nbsp; ID: 221-15-4731</p>
+    <p class="meta">Department of Computer Science and Engineering<br>
+    Daffodil International University, Dhaka<br>
+    Supervisor: Dr. Md. Ali Hossain (Associate Professor, CSE)<br>
+    Co-supervisor: Mr. Mahimul Islam Nadim (Senior Lecturer, CSE)</p>
+    <p class="defense">Defense — 6 December 2026</p>
+    <nav class="toc">
+      <a href="#pipeline">Pipeline</a>
+      <a href="#explorer">Gene Explorer</a>
+      <a href="#classifier">Classifier</a>
+      <a href="#figures">Figures</a>
+      <a href="#limits">Limits</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= PIPELINE ================= -->
+<section id="pipeline">
+  <h2>1 · The Pipeline — From Three Datasets to One Signature</h2>
+  <div class="cards" id="dataset-cards"><!-- filled by JS --></div>
+
+  <div class="flow-numbers" id="flow-numbers"><!-- filled by JS --></div>
+
+  <figure class="wide-fig">
+    <img src="figures/flow_whole_process.png" alt="Whole-process flow diagram">
+    <figcaption>Figure — The whole process: D1 discovery → D2 validation → 36-gene consensus signature → classifier → D3 fertility check.</figcaption>
+  </figure>
+
+  <div class="steps">
+    <div class="step"><span class="step-n">Step 1</span><h3>D1 — Discovery (train)</h3>
+      <p>Human trophoblast, ethanol vs control. DESeq2, padj &lt; 0.05, no |log₂FC| cut-off.</p>
+      <p class="num" id="d1-num">—</p></div>
+    <div class="step"><span class="step-n">Step 2</span><h3>D2 — Validation (test)</h3>
+      <p>Mouse placenta E18.5, preimplantation ethanol vs saline. Sex inferred from Xist / Ddx3y (Ddx3y &lt; 1 CPM = female).</p>
+      <p class="num" id="d2-num">—</p></div>
+    <div class="step"><span class="step-n">Step 3</span><h3>Overlap</h3>
+      <p>Ensembl ortholog mapping, then match D1 DEGs with D2 (male, p &lt; 0.05).</p>
+      <p class="num" id="ov-num">—</p></div>
+    <div class="step"><span class="step-n">Step 4</span><h3>Consensus signature</h3>
+      <p>29 same-direction genes (male) + 8 (female) − 1 shared (CHD7).</p>
+      <p class="num" id="cons-num">—</p></div>
+    <div class="step"><span class="step-n">Step 5</span><h3>Classifier</h3>
+      <p>Features = the 36 genes. Train on D1 (n = 6), test on D2 (n = 16).</p>
+      <p class="num" id="clf-num">—</p></div>
+    <div class="step"><span class="step-n">Step 6</span><h3>D3 — Fertility check</h3>
+      <p>Human ovarian granulosa, PCOS vs normal. Which of the 36 genes also matter for fertility?</p>
+      <p class="num" id="d3-num">—</p></div>
+  </div>
+
+  <div class="fig-row">
+    <figure><img src="figures/fig3-1_methodology_3dataset.png" alt="Methodology figure 3.1"><figcaption>Figure 3.1 — Methodology (three datasets)</figcaption></figure>
+    <figure><img src="figures/fig3-1-2_proposed_methodology_3dataset.png" alt="Proposed methodology figure 3.1.2"><figcaption>Figure 3.1.2 — Proposed methodology</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= GENE EXPLORER ================= -->
+<section id="explorer">
+  <h2>2 · Gene Explorer — Type a Gene, See Its Result</h2>
+  <p class="lead">All 36 consensus genes. Search any gene (try <button class="chip" data-gene="FASN">FASN</button>,
+  <button class="chip" data-gene="VCL">VCL</button>, <button class="chip" data-gene="GAMT">GAMT</button>,
+  <button class="chip" data-gene="FILIP1L">FILIP1L</button>) or click a row in the table.</p>
+
+  <div class="explorer-controls">
+    <input id="gene-search" type="text" placeholder="Type a gene, e.g. FASN…" autocomplete="off" spellcheck="false">
+    <select id="origin-filter" aria-label="Filter by origin">
+      <option value="all">All origins</option>
+      <option value="male">Male-origin</option>
+      <option value="female">Female-origin</option>
+      <option value="both">Both (CHD7)</option>
+    </select>
+    <select id="direction-filter" aria-label="Filter by D1 direction">
+      <option value="all">Up or down</option>
+      <option value="up">Up in D1</option>
+      <option value="down">Down in D1</option>
+    </select>
+  </div>
+
+  <div id="gene-detail" class="gene-detail hidden"><!-- filled by JS --></div>
+
+  <p class="table-count" id="table-count">—</p>
+  <div class="table-wrap">
+    <table id="gene-table">
+      <thead><tr>
+        <th data-sort="symbol">Gene ↕</th>
+        <th data-sort="origin">Origin ↕</th>
+        <th data-sort="d1_log2fc">D1 log₂FC ↕</th>
+        <th data-sort="d2m_log2fc">D2 male log₂FC ↕</th>
+        <th data-sort="d2f_log2fc">D2 female log₂FC ↕</th>
+        <th data-sort="d3_log2fc">D3 log₂FC ↕</th>
+        <th>Note</th>
+      </tr></thead>
+      <tbody id="gene-tbody"><!-- filled by JS --></tbody>
+    </table>
+  </div>
+  <p class="hint">log₂FC &gt; 0 = gene goes up under alcohol (D1/D2) or in PCOS (D3); log₂FC &lt; 0 = goes down. padj &lt; 0.05 = statistically significant after correction.</p>
+</section>
+
+<!-- ================= CLASSIFIER ================= -->
+<section id="classifier">
+  <h2>3 · Classifier — Trained on D1, Tested on D2</h2>
+  <p class="lead"><strong>Features</strong> = each sample's 36 expression values (the consensus genes).
+  <strong>Train</strong> = D1 (6 samples). <strong>Test</strong> = D2 (16 samples: 8 male, 8 female).
+  Counts are log₂ size-factor-normalised and z-scored within each dataset/cohort, so human and mouse are comparable.</p>
+
+  <div class="table-wrap">
+    <table id="clf-table">
+      <thead><tr><th>Model</th><th>Test set</th><th>AUC</th><th>Accuracy</th><th>TN</th><th>FP</th><th>FN</th><th>TP</th></tr></thead>
+      <tbody id="clf-tbody"><!-- filled by JS --></tbody>
+    </table>
+  </div>
+  <p class="hint">AUC 0.50 = guessing, 1.00 = perfect separation of ethanol vs control. LOOCV = leave-one-out cross-validation on D1.</p>
+
+  <div class="fig-row">
+    <figure><img src="figures/fig3-2_train_test_schematic.png" alt="Train/test schematic"><figcaption>Figure 3.2 — Train on D1, test on D2</figcaption></figure>
+    <figure><img src="figures/fig4-6_roc.png" alt="ROC curves"><figcaption>Figure 4.6 — ROC curves</figcaption></figure>
+    <figure><img src="figures/fig4-7_confusion_matrix.png" alt="Confusion matrices"><figcaption>Figure 4.7 — Confusion matrices</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= FIGURES ================= -->
+<section id="figures">
+  <h2>4 · Key Figures</h2>
+  <div class="fig-row">
+    <figure><img src="figures/fig4-4_venn.png" alt="Venn diagram of overlap"><figcaption>Figure 4.4 — Overlap: 46 common genes, 29 same direction</figcaption></figure>
+    <figure><img src="figures/fig4-5_log2fc_scatter.png" alt="log2FC scatter plot"><figcaption>Figure 4.5 — D1 vs D2 log₂FC scatter</figcaption></figure>
+  </div>
+  <div class="mini-stats" id="enrichment-stats"><!-- filled by JS --></div>
+</section>
+
+<!-- ================= LIMITS ================= -->
+<section id="limits">
+  <h2>5 · Honest Limits — What This Does <em>Not</em> Prove</h2>
+  <ul class="limits" id="limits-list"><!-- filled by JS --></ul>
+</section>
+
+</main>
+
+<footer>
+  <h2>Reproduce It Yourself</h2>
+  <p>Notebook: <strong>THESIS_RUN_IT_YOURSELF.ipynb</strong> — run top-to-bottom in Google Colab; Cell 2 downloads all three datasets from GEO by accession code only.</p>
+  <p>GEO datasets:
+    <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324021" target="_blank" rel="noopener">GSE324021</a> ·
+    <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254846" target="_blank" rel="noopener">GSE254846</a> ·
+    <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE138518" target="_blank" rel="noopener">GSE138518</a>
+  </p>
+  <p>Local data folder: <code>thesis-3-dataset/data/</code> — GSE324021_counts.txt.gz · GSE254846_RAW.tar · GSE138518_RNA.xlsx</p>
+  <p class="small">All numbers on this page are loaded from <code>data/gene_data.json</code> and <code>data/summary.json</code> — the same verified results as the thesis.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
